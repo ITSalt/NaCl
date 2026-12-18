@@ -12,6 +12,7 @@ NaCl — graph-first-фреймворк для разработки ПО с Clau
 | Codex Desktop | Одна официальная карточка **NaCl Skills-only** через **Plugins** | Bootstrap-first bundle готовится; официальная карточка ещё не опубликована |
 | Claude Code Desktop | Marketplace-плагин NaCl | Поддерживается текущим пакетом 2.24.0 |
 | Claude Code CLI | Скиллы Claude, связанные с репозиторием | Поддерживаемый канал совместимости |
+| bb (треды Claude Code и Codex) | [Плагин NaCl для bb](docs/setup/install-bb-plugin.ru.md) | Экспериментальный |
 
 После публикации обычный путь Codex — одна UI-установка Skills-only карточки.
 Её десять публичных дирижёров включают `nacl-init`; пакетные скрипты затем

@@ -4,6 +4,22 @@ All notable changes to NaCl (Natural Agent Control Language) will be documented 
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Added
+- **NaCl plugin for bb** (`plugins/nacl-bb`, experimental). Ships the ten public skills to
+  Claude Code and Codex threads in bb. `scripts/build-bb-plugin.mjs` generates it from the
+  Codex Skills-only bundle plus `bb-plugin-src/`; the Claude package is unchanged. In bb,
+  `nacl-init` can also copy the verified `nacl_neo4j` entry to `.mcp.json`, so both providers
+  use one project graph. See `docs/setup/install-bb-plugin.md`.
+
+### Fixed
+- **Project-creation planner invoked via symlinks**
+  (`codex-plugin-src/package/resources/bootstrap/plan-project-creation.mjs`). Resolve both
+  `import.meta.url` and `process.argv[1]` with `realpathSync` before checking direct CLI
+  execution, preventing silent exit `0` when run through symlinked skill directories (such as
+  bb's staged skills path).
+
 ## [2.28.0] — 2026-09-28
 
 **Two validator warnings get an audited escape valve, and a migration defect that

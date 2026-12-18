@@ -12,6 +12,7 @@ NaCl is a graph-first software-delivery framework for Claude Code and Codex. Bus
 | Codex Desktop | One official **NaCl Skills-only** card from **Plugins** | Bootstrap-first bundle is being prepared; the official listing is not published yet |
 | Claude Code Desktop | NaCl marketplace plugin | Supported by the current 2.24.0 package |
 | Claude Code CLI | Repository-backed Claude skills | Supported compatibility channel |
+| bb (Claude Code and Codex threads) | [NaCl plugin for bb](docs/setup/install-bb-plugin.md) | Experimental |
 
 After publication, the normal Codex path is one UI installation of the
 Skills-only card. Its ten public conductors include `nacl-init`; packaged
