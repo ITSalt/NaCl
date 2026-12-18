@@ -1,0 +1,28 @@
+{
+  "name": "bb-plugin-nacl",
+  "version": "0.1.0",
+  "description": "NaCl graph-first delivery workflows for Claude Code and Codex threads in bb.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ITSalt/NaCl.git",
+    "directory": "plugins/nacl-bb"
+  },
+  "keywords": ["bb-plugin", "specifications", "neo4j", "tdd", "workflow"],
+  "engines": {
+    "bb": ">=0.52",
+    "bbPluginSdk": ">=0.6.255"
+  },
+  "bb": {
+    "name": "NaCl",
+    "description": "Take a feature from analysis to release with specs kept in a Neo4j project graph.",
+    "branding": { "icon": "Zap" },
+    "server": "./server.ts",
+    "skills": ["skills"]
+  },
+  "bbMarketplace": { "category": "tasks-and-workflows" },
+  "devDependencies": {
+    "@get-bb/plugin-sdk": "0.6.255"
+  }
+}

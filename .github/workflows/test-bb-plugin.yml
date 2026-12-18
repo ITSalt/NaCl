@@ -1,0 +1,25 @@
+name: Test bb Plugin
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  bb-plugin:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Verify plugins/nacl-bb matches its sources
+        run: node scripts/build-bb-plugin.mjs --check
+
+      - name: Run bb plugin tests
+        run: node --test tests/bb-plugin/*.test.mjs
