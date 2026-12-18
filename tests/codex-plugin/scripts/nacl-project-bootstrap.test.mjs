@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, rm, symlink, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
@@ -80,6 +80,29 @@ test("project bootstrap preserves existing AGENTS and blocks a non-Git directory
     const applyResult = run(applier, [...planArgs(project, "Existing files"), "--plan-hash", plan.planHash, "--confirmation", plan.confirmation]);
     assert.equal(applyResult.status, 0, applyResult.stderr);
     assert.equal(await readFile(path.join(project, "AGENTS.md"), "utf8"), originalAgents);
+  } finally {
+    await rm(temporary, { recursive: true, force: true });
+  }
+});
+
+test("project creation planner runs when invoked through a symlinked script or directory", async () => {
+  const temporary = await mkdtemp(path.join(os.tmpdir(), "nacl-project-bootstrap-symlink-"));
+  const project = path.join(temporary, "project");
+  const scriptLink = path.join(temporary, "plan-link.mjs");
+  const dirLink = path.join(temporary, "bootstrap-link");
+  await mkdir(project);
+  try {
+    await symlink(planner, scriptLink);
+    await symlink(bootstrap, dirLink);
+    for (const target of [scriptLink, path.join(dirLink, "plan-project-creation.mjs")]) {
+      const planned = run(target, planArgs(project));
+      assert.equal(planned.status, 0, planned.stderr);
+      assert.ok(planned.stdout.trim().length > 0, `expected plan output from ${target}`);
+      const plan = json(planned);
+      assert.equal(plan.status, "VERIFIED");
+      assert.equal(plan.code, "PROJECT_CREATION_PLAN_READY");
+      await assert.rejects(readFile(path.join(project, "config.yaml")), { code: "ENOENT" });
+    }
   } finally {
     await rm(temporary, { recursive: true, force: true });
   }

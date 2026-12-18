@@ -4,6 +4,7 @@ import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { lstatSync, readFileSync, readdirSync, realpathSync, statSync } from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 export const CONTRACT = "nacl-project-bootstrap-v1";
 export const LOCK_FILENAME = ".nacl-project-bootstrap.lock";
@@ -144,6 +145,15 @@ export function buildPlan(argv = process.argv.slice(2)) {
   };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+function isDirectRun() {
+  if (!process.argv[1]) return false;
+  try {
+    return realpathSync(fileURLToPath(import.meta.url)) === realpathSync(process.argv[1]);
+  } catch {
+    return false;
+  }
+}
+
+if (isDirectRun()) {
   try { emit(buildPlan()); } catch (error) { stop("PROJECT_CREATION_PLAN_FAILED", {}, "FAILED"); }
 }
